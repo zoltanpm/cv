@@ -25,7 +25,7 @@
         },
         {
             "name": "biber",
-            "command": "/home/zoltanpm/texlive/2024/bin/x86_64-linux/biber",
+            "command": "biber",
             "args": [
                 "%DOC%"
             ],
