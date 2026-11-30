@@ -78,6 +78,18 @@
   {\usebibmacro{postnote}}
 \usepackage{csquotes}
 \addbibresource{../zoltanpm_research.bib}
+% Zotero "Presentation" items export as @unpublished, whose biblatex-apa
+% driver ignores eventtitle (Zotero's "Meeting Name"). Retype them as
+% @presentation so the meeting name prints.
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map{
+      \pertype{unpublished}
+      \step[fieldsource=eventtitle, final]
+      \step[typesource=unpublished, typetarget=presentation]
+    }
+  }
+}
 \AtEveryCitekey{\clearfield{extradate}}
 \AtEveryBibitem{\clearfield{extradate}}
 
